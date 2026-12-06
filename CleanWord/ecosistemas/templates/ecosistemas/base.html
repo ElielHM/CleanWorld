@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}Clean Word | Cuida tu entorno{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'ecosistemas/css/estilos.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'ecosistemas/img/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'ecosistemas/img/favicon.ico' %}">
+
+    <script type="importmap">
+    {
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+    }
+    </script>
+
+    <script src="{% static 'ecosistemas/js/funciones.js' %}" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'inicio' %}" class="logo">
+            <img src="{% static 'ecosistemas/img/logo.jpeg' %}"
+                alt="Logo de Clean Word"
+                class="logo-imagen">
+            <span>Clean Word</span>
+        </a>
+        <nav class="menu">
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'ecosistemas' %}">Ecosistemas</a>
+            <a href="{% url 'inicio' %}#nosotros">Nosotros</a>
+
+            <button id="cambiar-tema" class="boton-tema" type="button">
+                ◐ Obscurecer
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <h3>Clean Word</h3>
+        <p>Pequeñas acciones, grandes cambios para nuestro planeta.</p>
+        <p>Proyecto educativo basado en el ODS 11.</p>
+        <p>© 2026 Clean Word. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="cargando" id="cargando">
+        <div class="loader"></div>
+        <h3>Preparando tu experiencia...</h3>
+        <p id="dato-curioso">Cargando un dato curioso...</p>
+    </div>
+
+    <script type="module" src="{% static 'ecosistemas/js/planeta3d.js' %}"></script>
+
+</body>
+</html>

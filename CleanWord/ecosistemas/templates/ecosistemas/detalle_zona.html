@@ -1,0 +1,27 @@
+from django.shortcuts import render, get_object_or_404
+from .models import Zona
+
+
+def inicio(request):
+    zonas = Zona.objects.all()
+    return render(request, 'ecosistemas/index.html', {'zonas': zonas})
+
+
+def ecosistemas(request):
+    zonas = Zona.objects.all()
+    return render(request, 'ecosistemas/ecosistemas.html', {'zonas': zonas})
+
+
+def detalle_zona(request, zona):
+    obj = get_object_or_404(Zona, slug=zona)
+
+    todas = list(Zona.objects.all())
+    i = todas.index(obj)
+    anterior = todas[i - 1] if i > 0 else None
+    siguiente = todas[i + 1] if i < len(todas) - 1 else None
+
+    return render(request, 'ecosistemas/detalle.html', {
+        'zona': obj,
+        'zona_anterior': anterior,
+        'zona_siguiente': siguiente,
+    })

@@ -1,0 +1,38 @@
+{% extends 'ecosistemas/base.html' %}
+{% load static %}
+
+{% block zona %}data-zona="bosque"{% endblock %}
+
+{% block titulo %}Ecosistemas | Clean Word{% endblock %}
+
+{% block contenido %}
+
+<section class="encabezado-pagina">
+    <span class="etiqueta">EXPLORA Y APRENDE</span>
+    <h1>Conoce tu entorno natural</h1>
+    <p>
+        Cada ecosistema tiene necesidades diferentes.
+        Selecciona uno para descubrir cómo cuidarlo.
+    </p>
+</section>
+
+<section class="seccion">
+    <div class="grid-zonas">
+        {% for zona in zonas %}
+        <a href="{% url 'detalle_zona' zona.slug %}"
+        class="tarjeta-zona zona-link"
+        style="background-image:
+                linear-gradient(to top, rgba(12, 38, 24, 0.95), rgba(12, 38, 24, 0.05)),
+                url('{% static 'ecosistemas/img/' %}{{ zona.imagen }}');">
+
+            <div class="contenido-tarjeta">
+                <h3>{{ zona.nombre }}</h3>
+                <p>{{ zona.descripcion }}</p>
+                <span class="ver-mas">Descubrir recomendaciones →</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

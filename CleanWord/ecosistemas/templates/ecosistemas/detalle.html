@@ -1,0 +1,105 @@
+
+{% extends 'ecosistemas/base.html' %}
+
+{% load static %}
+
+{% block titulo %}{{ zona.nombre }} | Clean Word{% endblock %}
+
+{% block contenido %}
+
+<section class="encabezado-pagina detalle-encabezado" style="background-image: linear-gradient(to top, rgba(99, 99, 99, 0.95), rgba(109, 109, 109, 0.86)),
+                url('{% static 'ecosistemas/img/' %}{{ zona.imagen }}'); background-position: center; background-size: cover;">
+
+    <span class="icono-grande">{{ zona.icono }}</span>
+
+    <span class="etiqueta">DESCUBRE TU ECOSISTEMA</span>
+
+    <h1>{{ zona.nombre }}</h1>
+
+    <p>{{ zona.descripcion }}</p>
+
+</section>
+
+
+<section class="seccion">
+
+    <div class="contenido-detalle">
+
+        <article class="bloque-info recomendaciones">
+            <h2> ¿Cómo puedes cuidarlo?</h2>
+
+            <ul>
+                {% for item in zona.recomendaciones %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+
+        <article class="bloque-info actividades">
+            <h2> Actividades que puedes realizar</h2>
+
+            <ul>
+                {% for item in zona.actividades %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+
+        <article class="bloque-info evitar">
+            <h2> Acciones que debes evitar</h2>
+
+            <ul>
+                {% for item in zona.evitar %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+
+
+        <article class="bloque-info biodiversidad">
+            <h2> Flora y fauna</h2>
+
+            <div class="columnas-bio">
+                <div>
+                    <h3> Flora</h3>
+                    <ul>
+                        {% for especie in zona.flora %}
+                        <li>{{ especie }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div>
+                    <h3> Fauna</h3>
+                    <ul>
+                        {% for especie in zona.fauna %}
+                        <li>{{ especie }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+
+        <article class="bloque-info curiosidad">
+            <h2> ¿Sabías que...?</h2>
+            <p>{{ zona.curiosidad }}</p>
+        </article>
+
+    </div>
+
+    <div class="centrar botones-detalle">
+        <a href="{% url 'ecosistemas' %}" class="boton boton-secundario">
+            ← Volver a los ecosistemas
+        </a>
+
+        <a href="{% url 'inicio' %}" class="boton">
+            Ir al inicio
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

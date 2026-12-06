@@ -1,0 +1,82 @@
+{% extends 'ecosistemas/base.html' %}
+{% load static %}
+{% block titulo %}Inicio | Clean Word{% endblock %}
+
+{% block contenido %}
+
+<section class="hero">
+    <div class="hero-contenido">
+        <span class="etiqueta"> Un planeta, muchas formas de cuidarlo </span>
+
+        <h1>Un mundo más limpio comienza contigo.</h1>
+
+        <p>
+            Descubre cómo proteger el lugar donde vives.
+            Encuentra recomendaciones y pequeñas acciones
+            que pueden generar grandes cambios.
+        </p>
+
+        <a href="{% url 'ecosistemas' %}" class="boton" data-loader>
+            Explorar mi entorno →
+        </a>
+    </div>
+
+<div class="hero-imagen">
+    <div class="planeta-contenedor" id="planeta-3d"></div>
+</div>
+
+</section>
+
+<section class="seccion introduccion" id="nosotros">
+    <span class="etiqueta">CONOCE CLEAN WORD</span>
+
+    <h2>El cuidado del planeta comienza en nuestra comunidad.</h2>
+
+    <p>
+        Cada entorno tiene características diferentes y necesita
+        cuidados específicos. Por ello Clean Word te ayuda a conocerlos
+        y descubrir cómo puedes contribuir a su conservación.
+    </p>
+</section>
+
+<section class="seccion">
+    <div class="encabezado-seccion">
+        <span class="etiqueta">DESCUBRE TU ENTORNO</span>
+        <h2>¿Dónde te encuentras?</h2>
+        <p>Selecciona un ecosistema para conocer cómo protegerlo.</p>
+    </div>
+
+    <div class="grid-zonas">
+        {% for zona in zonas %}
+        <a href="{% url 'detalle_zona' zona.slug %}"
+            class="tarjeta-zona zona-link"
+            data-loader
+            style="background-image:
+                linear-gradient(to top, rgba(12, 38, 24, 0.95), rgba(12, 38, 24, 0.05)),
+                url('{% static 'ecosistemas/img/' %}{{ zona.imagen }}');">
+
+            <div class="contenido-tarjeta">
+                <h3>{{ zona.nombre }}</h3>
+                <p>{{ zona.descripcion }}</p>
+                <span class="ver-mas">Conoce más →</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="centrar">
+        <a href="{% url 'ecosistemas' %}" class="boton boton-secundario">
+            Ver todos los ecosistemas
+        </a>
+    </div>
+</section>
+
+<section class="mensaje-final">
+    <h2>El planeta necesita pequeñas acciones, no grandes promesas.</h2>
+    <p>Comienza hoy a construir un entorno más limpio y sostenible.</p>
+    <a href="{% url 'ecosistemas' %}" class="boton boton-claro">
+        Comenzar ahora
+    </a>
+</section>
+
+{% endblock %}

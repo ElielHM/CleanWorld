@@ -1,0 +1,721 @@
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --verde-oscuro: #234d38;
+    --verde: #4f8b63;
+    --verde-claro: #eaf3e9;
+    --beige: #f7f5ed;
+    --texto: #35483a;
+    --blanco: #ffffff;
+
+    --brillo: #7ee787;
+    --brillo-suave: rgba(126, 231, 135, 0.45);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--beige);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =================================
+   MENÚ DE NAVEGACIÓN
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--blanco);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--verde-oscuro);
+}
+
+.logo-imagen {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.menu a:hover,
+.menu a.activo {
+    color: var(--verde);
+}
+
+/* =================================
+   BOTONES
+================================= */
+
+.boton {
+    display: inline-block;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background: var(--verde);
+    transform: translateY(-3px);
+}
+
+.boton-secundario {
+    background: var(--verde-claro);
+    color: var(--verde-oscuro);
+}
+
+.boton-claro {
+    background: var(--blanco);
+    color: var(--verde-oscuro);
+}
+
+.centrar {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* =================================
+   BOTÓN DE CAMBIO DE APARIENCIA
+================================= */
+
+.boton-tema {
+    border: 2px solid var(--verde);
+    background: transparent;
+    color: var(--verde-oscuro);
+    padding: 9px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background 0.3s, color 0.3s;
+}
+
+.boton-tema:hover {
+    background: var(--verde-claro);
+}
+
+/* =================================
+   PORTADA PRINCIPAL
+================================= */
+
+.hero {
+    min-height: 570px;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(120deg, var(--verde-claro), var(--beige));
+}
+
+.hero-contenido {
+    max-width: 620px;
+}
+
+.etiqueta {
+    display: inline-block;
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.1;
+    color: var(--verde-oscuro);
+    margin-bottom: 25px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    max-width: 550px;
+}
+
+.hero-imagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+}
+
+/* =================================
+   PLANETA 3D
+================================= */
+.planeta-contenedor {
+    width: min(100%, 380px);
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#planeta-3d {
+    width: 100%;
+    height: 100%;
+}
+
+.planeta-contenedor canvas {
+    display: block;
+    filter: drop-shadow(0 15px 30px rgba(79, 218, 114, 0.31));
+}
+
+
+/* =================================
+   SECCIONES
+================================= */
+
+.seccion {
+    padding: 85px 8%;
+}
+
+.introduccion {
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.introduccion h2,
+.encabezado-seccion h2 {
+    font-size: 35px;
+    color: var(--verde-oscuro);
+    margin-bottom: 20px;
+}
+
+.introduccion p,
+.encabezado-seccion p {
+    font-size: 17px;
+    max-width: 750px;
+    margin: auto;
+}
+
+.encabezado-seccion {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.grid-zonas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* =================================
+   TARJETAS BLANCAS (portada)
+================================= */
+
+.tarjeta {
+    background: var(--blanco);
+    padding: 30px 24px;
+    border-radius: 20px;
+    border: 1px solid #e4eadd;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(35, 77, 56, 0.13);
+}
+
+.icono-zona {
+    font-size: 45px;
+}
+
+.tarjeta h3 {
+    color: var(--verde-oscuro);
+    margin: 15px 0 10px;
+    font-size: 20px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.ver-mas {
+    color: var(--verde);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+/* =================================
+   TARJETAS CON FOTOGRAFÍA
+================================= */
+
+.tarjeta-zona {
+    min-height: 290px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background-color: var(--verde-oscuro);
+    background-image: linear-gradient(160deg, #2f5e45, #1b3b2b);
+    background-size: cover;
+    background-position: center;
+
+    border: 2px solid var(--brillo);
+    box-shadow:
+        0 0 8px var(--brillo-suave),
+        0 0 18px rgba(126, 231, 135, 0.25);
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.tarjeta-zona:hover {
+    transform: translateY(-9px) scale(1.02);
+    border-color: #9fe492;
+    box-shadow:
+        0 0 10px #396d2f,
+        0 0 25px #153c0e80,
+        0 0 50px #39ff1440;
+}
+
+.contenido-tarjeta {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 340px;
+    padding: 18px;
+    border-radius: 14px;
+
+    background: rgba(18, 85, 43, 0.55);
+    color: white;
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.contenido-tarjeta h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.contenido-tarjeta p {
+    color: #e8ffe8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.contenido-tarjeta span {
+    display: inline-block;
+    color: #b9f5b6;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+/* =================================
+   ENCABEZADOS DE PÁGINA
+================================= */
+
+.encabezado-pagina {
+    text-align: center;
+    padding: 85px 10%;
+    background: var(--verde-claro);
+}
+
+.encabezado-pagina h1 {
+    font-size: 42px;
+    color: var(--verde-oscuro);
+    margin-bottom: 15px;
+}
+
+.encabezado-pagina p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+}
+
+.icono-grande {
+    display: block;
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+/* =================================
+   DETALLE DE ECOSISTEMAS
+================================= */
+
+.contenido-detalle {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.bloque-info {
+    background: var(--blanco);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    border-left: 5px solid var(--verde);
+}
+
+.bloque-info h2 {
+    font-size: 21px;
+    color: var(--verde-oscuro);
+    margin-bottom: 20px;
+}
+
+.bloque-info ul {
+    padding-left: 22px;
+}
+
+.bloque-info li {
+    margin-bottom: 12px;
+}
+
+.actividades {
+    border-color: #7caa78;
+}
+
+.evitar {
+    border-color: #d6a15c;
+}
+
+.biodiversidad {
+    border-color: #8b9d67;
+}
+
+.curiosidad {
+    border-color: #d4b85c;
+    grid-column: 1 / -1;
+}
+
+.curiosidad p {
+    font-size: 17px;
+}
+
+.columnas-bio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.columnas-bio h3 {
+    margin-bottom: 12px;
+    color: var(--verde);
+}
+
+.botones-detalle {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* =================================
+   MENSAJE FINAL
+================================= */
+
+.mensaje-final {
+    padding: 80px 10%;
+    background: var(--verde-oscuro);
+    color: var(--blanco);
+    text-align: center;
+}
+
+.mensaje-final h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.mensaje-final p {
+    margin-bottom: 30px;
+}
+
+/* =================================
+   PIE DE PÁGINA
+================================= */
+
+.footer {
+    padding: 40px 20px;
+    background: #183b2a;
+    color: var(--blanco);
+    text-align: center;
+}
+
+.footer h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 5px;
+}
+
+/* =================================
+   ANIMACIÓN DE CARGA
+================================= */
+.cargando {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: #f4f1e8;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.cargando.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cargando.oculta {
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.modo-bn .cargando {
+    background: #111;
+    color: #eee;
+}
+
+#dato-curioso {
+    max-width: 480px;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding: 0 1rem;
+}
+
+
+/* =========================================
+   MODO OSCURO
+========================================= */
+
+body.modo-bn {
+    --verde-oscuro: #7ee787;
+    --verde: #4f8b63;
+    --verde-claro: #1a2b21;
+    --beige: #0f1512;
+    --texto: #d8e6dc;
+    --blanco: #283c31;
+    --brillo: #39ff14;
+    --brillo-suave: rgba(57, 255, 20, 0.35);
+
+    background: #0f1512;
+    color: #d8e6dc;
+}
+
+body.modo-bn .navbar {
+    background: #16211b;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+body.modo-bn .hero {
+    background: linear-gradient(120deg, #16211b, #0f1512);
+}
+
+body.modo-bn .tarjeta,
+body.modo-bn .bloque-info {
+    background: #16211b;
+    border-color: #24352b;
+    color: #d8e6dc;
+}
+
+body.modo-bn .tarjeta h3,
+body.modo-bn .bloque-info h2,
+body.modo-bn .encabezado-pagina h1,
+body.modo-bn .introduccion h2,
+body.modo-bn .encabezado-seccion h2 {
+    color: #a8f0b0;
+}
+
+body.modo-bn .encabezado-pagina {
+    background: #16211b;
+}
+
+body.modo-bn .mensaje-final {
+    background: #0a0f0c;
+}
+
+body.modo-bn .footer {
+    background: #050806;
+}
+
+body.modo-bn .boton {
+    background: #7ee787;
+    color: #0f1512;
+}
+
+body.modo-bn .boton-secundario {
+    background: #24352b;
+    color: #a8f0b0;
+}
+
+body.modo-bn .boton-claro {
+    background: #d8e6dc;
+    color: #0f1512;
+}
+
+body.modo-bn .boton-tema {
+    background: #24352b;
+    color: #d8e6dc;
+    border-color: #4f8b63;
+}
+
+body.modo-bn .boton-tema:hover {
+    background: #1a2b21;
+}
+
+body.modo-bn .cargando {
+    background: #0f1512;
+    color: #d8e6dc;
+}
+
+body.modo-bn .contenido-tarjeta {
+    background: rgba(10, 30, 20, 0.65);
+    border-color: rgba(126, 231, 135, 0.25);
+}
+
+/* =================================
+   DISEÑO RESPONSIVO
+================================= */
+
+@media (max-width: 1000px) {
+    .grid-zonas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+        padding: 60px 6%;
+    }
+
+    .grid-zonas,
+    .contenido-detalle,
+    .columnas-bio {
+        grid-template-columns: 1fr;
+    }
+
+    .curiosidad {
+        grid-column: auto;
+    }
+
+    .encabezado-pagina h1 {
+        font-size: 32px;
+    }
+
+    .introduccion h2,
+    .encabezado-seccion h2 {
+        font-size: 28px;
+    }
+
+    .mensaje-final h2 {
+        font-size: 27px;
+    }
+
+    .tarjeta-zona {
+        min-height: 250px;
+    }
+
+    .planeta-contenedor {
+        width: min(100%, 270px);
+        height: 270px;
+    }
+}
+
+/* =================================
+   MOVIMIENTO REDUCIDO
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .tarjeta-zona,
+    .tarjeta,
+    .boton,
+    .boton-tema,
+    .menu a {
+        transition: none;
+    }
+
+    .tarjeta-zona:hover,
+    .tarjeta:hover,
+    .boton:hover {
+        transform: none;
+    }
+}
